@@ -330,8 +330,9 @@ export const resolveAuthorizedComptabilites = (
         }
       }
 
-      // Si l'utilisateur est admin de l'organisation, il a accès à toutes les comptas actives
-      if (!resolvedRole && isOrgAdmin) {
+      // Si l'utilisateur est admin de l'organisation, il a toujours les droits complets (caissier)
+      // sur toutes les comptas actives, même si un ancien rôle inférieur (ex. vérificateur) subsiste
+      if (isOrgAdmin) {
         resolvedRole = 'caissier' as ComptaRole;
       }
 

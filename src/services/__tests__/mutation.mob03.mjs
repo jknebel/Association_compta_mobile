@@ -39,7 +39,7 @@ const mutants = [
   {
     name: 'M6: Disable Organization Admin full access to active comptabilités',
     mutate: (code) =>
-      code.replace('if (!resolvedRole && isOrgAdmin)', 'if (!resolvedRole && !isOrgAdmin)'),
+      code.replace('if (isOrgAdmin)', 'if (!isOrgAdmin)'),
   },
   {
     name: 'M7: Invert UID match in doesMemberMatchUser',

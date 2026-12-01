@@ -253,6 +253,38 @@ describe('[MOB-03] comptaHelpers Unit & Integration Tests', () => {
       assert.strictEqual(result[1].role, 'caissier');
     });
 
+    it('prioritizes organization admin role (caissier) over a stale lower explicit role like verificateur', () => {
+      const orgsWithStaleRole = [
+        {
+          org: { id: 'TDGL', name: 'Troupe du Grand Lac' },
+          members: [
+            {
+              id: 'admin-verif',
+              uid: 'admin-verif',
+              email: 'quokka@tdgl.ch',
+              role: 'admin',
+              status: 'approved',
+              comptaAccess: {
+                'groupe-26-27': 'verificateur',
+              },
+            },
+          ],
+          comptabilites: [
+            {
+              id: 'groupe-26-27',
+              name: 'Groupe 26-27',
+              currency: 'CHF',
+              isArchived: false,
+              directMembers: [{ id: 'admin-verif', uid: 'admin-verif', role: 'verificateur' }],
+            },
+          ],
+        },
+      ];
+      const result = resolveAuthorizedComptabilites('admin-verif', 'quokka@tdgl.ch', orgsWithStaleRole);
+      assert.strictEqual(result.length, 1);
+      assert.strictEqual(result[0].role, 'caissier');
+    });
+
     it('returns empty array for authenticated user with no matching role in any organization', () => {
       const result = resolveAuthorizedComptabilites(
         'stranger-uid',
